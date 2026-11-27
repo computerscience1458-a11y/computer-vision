@@ -1,0 +1,47 @@
+@model Complaint
+@{
+    ViewData["Title"] = "حذف شكوى";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-danger">حذف الشكوى</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> تأكيد الحذف</h5>
+            </div>
+            <div class="card-body">
+                <p>هل أنت متأكد من حذف هذه الشكوى؟</p>
+                <dl class="row">
+                    <dt class="col-sm-4">رقم الشكوى:</dt>
+                    <dd class="col-sm-8">@Model.ComplaintId</dd>
+
+                    <dt class="col-sm-4">مقدم الشكوى:</dt>
+                    <dd class="col-sm-8">@Model.ComplainantName</dd>
+
+                    <dt class="col-sm-4">نوع الشكوى:</dt>
+                    <dd class="col-sm-8">@Model.ComplaintType?.ComplaintTypeName</dd>
+
+                    <dt class="col-sm-4">الشكوى ضد:</dt>
+                    <dd class="col-sm-8">@Model.ComplaintAboutSomeone</dd>
+                </dl>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="ComplaintId" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> تأكيد الحذف
+                    </button>
+                    <a href="/Complaint" class="btn btn-secondary">
+                        <i class="bi bi-arrow-right"></i> إلغاء
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

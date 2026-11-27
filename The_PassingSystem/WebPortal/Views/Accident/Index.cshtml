@@ -1,0 +1,94 @@
+@model List<Accident>
+@{
+    ViewData["Title"] = "الحوادث";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">قائمة الحوادث</h2>
+        @if (User.IsInRole("admin") || User.IsInRole("موظف") || User.IsInRole("شرطي"))
+        {
+            <a href="/Accident/Create" class="btn btn-warning">
+                <i class="bi bi-plus-circle"></i> تسجيل حادث جديد
+            </a>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>رقم الحادث</th>
+                        <th>نوع الحادث</th>
+                        <th>المكان</th>
+                        <th>المحافظة</th>
+                        <th>التاريخ</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var accident in Model)
+                    {
+                        <tr>
+                            <td>@accident.AccidentId</td>
+                            <td>@accident.AccidentType?.AccidentTypeName</td>
+                            <td>@accident.AccidentPlace</td>
+                            <td>@accident.Province?.ProvinceName</td>
+                            <td>@accident.AccidentDateTime?.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                <a href="/Accident/Details/@accident.AccidentId" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                @if (User.IsInRole("admin") || User.IsInRole("موظف"))
+                                {
+                                    <a href="/Accident/Edit/@accident.AccidentId" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="/Accident/Delete/@accident.AccidentId" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="text-center py-4">
+                <p class="text-muted">لا توجد حوادث مسجلة</p>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">ملخص الحوادث</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <h3 class="text-warning">@Model.Count</h3>
+                        <p class="text-muted">إجمالي الحوادث</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="text-danger">@Model.Count(a => a.AccidentDateTime?.Date == DateTime.Today)</h3>
+                        <p class="text-muted">حوادث اليوم</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="text-info">@Model.Select(a => a.AccidentType?.AccidentTypeName).Distinct().Count()</h3>
+                        <p class="text-muted">أنواع مختلفة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

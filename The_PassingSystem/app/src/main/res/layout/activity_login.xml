@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".LoginAct">
+
+    <LinearLayout
+        android:id="@+id/llMain"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="تسجيل الدخول"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:textColor="#1F66AB"
+            android:layout_marginBottom="32dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="24dp">
+
+            <Switch
+                android:id="@+id/mode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="اسم المستخدم"
+                android:textSize="16sp"
+                android:textColor="#1F66AB"
+                android:paddingBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/usernamelogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ادخل اسم المستخدم"
+                android:inputType="text"
+                android:background="@android:drawable/editbox_background"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="كلمة المرور"
+                android:textSize="16sp"
+                android:textColor="#1F66AB"
+                android:paddingBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/passwordlogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ادخل كلمة المرور"
+                android:inputType="textPassword"
+                android:textAllCaps="false"
+                android:background="@android:drawable/editbox_background"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="المحافظة"
+                android:textSize="16sp"
+                android:textColor="#1F66AB"
+                android:paddingBottom="4dp"/>
+
+            <AutoCompleteTextView
+                android:id="@+id/AtxtProv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ادخل المحافظة"
+                android:background="@android:drawable/editbox_background"
+                android:padding="12dp"
+                android:completionThreshold="1"
+                android:layout_marginBottom="24dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="تسجيل"
+                android:textSize="22sp"
+                android:backgroundTint="#1F66AB"/>
+
+            <Button
+                android:id="@+id/btnRgister"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="خروج"
+                android:textSize="22sp"
+                android:backgroundTint="#1F66AB"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

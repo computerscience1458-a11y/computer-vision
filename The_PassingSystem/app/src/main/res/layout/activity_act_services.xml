@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".ActServices">
+
+    <LinearLayout
+        android:id="@+id/llMain"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btnViolation"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginBottom="16dp"
+            android:text="أضافة مخالفة"
+            android:textSize="28sp"
+            android:backgroundTint="#1F66AB"/>
+
+        <Button
+            android:id="@+id/btnAccident"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginBottom="16dp"
+            android:text="تسجيل حادث"
+            android:textSize="28sp"
+            android:backgroundTint="#1F66AB"/>
+
+        <Button
+            android:id="@+id/btnVehicleData"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginBottom="16dp"
+            android:text="بيانات المركبات"
+            android:textSize="28sp"
+            android:backgroundTint="#1F66AB"/>
+
+        <Button
+            android:id="@+id/btnLicense"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginBottom="16dp"
+            android:text="بيانات رخص القيادة"
+            android:textSize="28sp"
+            android:backgroundTint="#1F66AB"/>
+
+        <Button
+            android:id="@+id/btnVRequest"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:text="بيانات المركبات المطلوبة"
+            android:textSize="28sp"
+            android:backgroundTint="#1F66AB"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

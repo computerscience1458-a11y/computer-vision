@@ -1,0 +1,47 @@
+<% 
+const roles = (user && user.roles) ? user.roles : [];
+const isAdmin = roles.includes('admin');
+const isEmp = isAdmin || roles.includes('المستخدمين') || roles.includes('مدير الاستقبال');
+const isOff = roles.includes('شرطي');
+const canViol = isAdmin || isEmp || isOff;
+%>
+
+<aside class="sidebar">
+    <div class="sidebar-title">القائمة الرئيسية</div>
+    <ul class="nav-side">
+        <li>
+            <a href="/dashboard" class="<%= currentPath === '/dashboard' ? 'active' : '' %>">
+                <span class="icon">📊</span> لوحة التحكم
+            </a>
+        </li>
+        <li>
+            <a href="/vehicles" class="<%= currentPath.startsWith('/vehicles') ? 'active' : '' %>">
+                <span class="icon">🚗</span> المركبات
+            </a>
+        </li>
+        <% if (canViol) { %>
+        <li>
+            <a href="/violations" class="<%= currentPath.startsWith('/violations') ? 'active' : '' %>">
+                <span class="icon">⚠️</span> المخالفات
+            </a>
+        </li>
+        <li>
+            <a href="/accidents" class="<%= currentPath.startsWith('/accidents') ? 'active' : '' %>">
+                <span class="icon">💥</span> الحوادث
+            </a>
+        </li>
+        <li>
+            <a href="/drivers" class="<%= currentPath.startsWith('/drivers') ? 'active' : '' %>">
+                <span class="icon">🪪</span> رخص القيادة
+            </a>
+        </li>
+        <% } %>
+        <% if (isEmp) { %>
+        <li>
+            <a href="/complaints" class="<%= currentPath.startsWith('/complaints') ? 'active' : '' %>">
+                <span class="icon">📝</span> الشكاوى
+            </a>
+        </li>
+        <% } %>
+    </ul>
+</aside>

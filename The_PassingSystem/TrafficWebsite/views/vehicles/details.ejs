@@ -1,0 +1,110 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <h1>تفاصيل المركبة</h1>
+            <a href="/vehicles" class="btn btn-outline-secondary">العودة للقائمة</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <span><%= vehicle.VehicleName || 'مركبة' %> <span class="mono">(<%= vehicle.Vehicle_Id %>)</span></span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="detail-list">
+                            <li><span class="label">رقم المركبة</span><span class="value mono"><%= vehicle.Vehicle_Id %></span></li>
+                            <li><span class="label">اسم المركبة</span><span class="value"><%= vehicle.VehicleName || '—' %></span></li>
+                            <li><span class="label">نوع المركبة</span><span class="value"><%= vehicle.VehicleType || '—' %></span></li>
+                            <li><span class="label">نوع التصنيع</span><span class="value"><%= vehicle.VehicleManufactureType || '—' %></span></li>
+                            <li><span class="label">اللون</span><span class="value"><%= vehicle.VehicleColor || '—' %></span></li>
+                            <li><span class="label">نوع اللوحة</span><span class="value"><%= vehicle.VehiclePaintingType || '—' %></span></li>
+                            <li><span class="label">نوع الرخصة</span><span class="value"><%= vehicle.PassableLicenseType || '—' %></span></li>
+                            <li><span class="label">اسم المالك</span><span class="value"><%= vehicle.VehicleOwnerName || '—' %></span></li>
+                            <li><span class="label">المحافظة</span><span class="value"><%= vehicle.ProvinceName || '—' %></span></li>
+                            <li><span class="label">نوع رخصة القيادة</span><span class="value"><%= vehicle.DriverLicenseType || '—' %></span></li>
+                            <li>
+                                <span class="label">الحالة</span>
+                                <span class="value">
+                                    <% if (vehicle.Vehicle_Stop === 0) { %>
+                                        <span class="badge-soft badge-success">نشطة</span>
+                                    <% } else { %>
+                                        <span class="badge-soft badge-secondary">موقوفة</span>
+                                    <% } %>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">صورة المركبة</div>
+                    <div class="card-body text-center">
+                        <img src="/vehicles/image/<%= vehicle.Vehicle_Id %>"
+                             class="img-fluid rounded" alt="صورة المركبة"
+                             style="max-height: 260px"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                        <div class="empty-state" style="display:none">
+                            <span class="icon">🖼️</span>
+                            <p class="mb-0 small">لا توجد صورة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">المخالفات المرتبطة</div>
+            <div class="card-body p-0">
+                <% if (violations && violations.length) { %>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>النوع</th>
+                                    <th>المكان</th>
+                                    <th>التاريخ</th>
+                                    <th>المبلغ</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% violations.forEach(function (v) { %>
+                                    <tr>
+                                        <td class="mono"><%= v.VehicleViolation_Id %></td>
+                                        <td><%= v.Violation || '—' %></td>
+                                        <td><%= v.ViolationPlace || '—' %></td>
+                                        <td class="mono"><%= v.ViolationDateTime ? new Date(v.ViolationDateTime).toLocaleDateString('ar-EG') : '—' %></td>
+                                        <td class="mono"><%= Number(v.Remaining || 0).toLocaleString('en-US') %></td>
+                                        <td>
+                                            <% if (v.Violation_Stop === 0) { %>
+                                                <span class="badge-soft badge-success">نشطة</span>
+                                            <% } else { %>
+                                                <span class="badge-soft badge-secondary">موقوفة</span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <span class="icon">✅</span>
+                        <p class="mb-0">لا توجد مخالفات على هذه المركبة</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

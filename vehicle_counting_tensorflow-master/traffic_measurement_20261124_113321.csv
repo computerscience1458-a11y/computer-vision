@@ -1,0 +1,5 @@
+frame,time_s,track_id,vehicle_type,color,confidence,plate_text,plate_conf,direction,speed_kmh,is_violation
+4,0.13,5,motorcycle,gray,0.55,,0.0,up,83.6,1
+18,0.60,10,motorcycle,black,0.36,,0.0,down,58.3,0
+79,2.64,16,truck,gray,0.46,أ له,12.0,up,76.7,1
+79,2.64,23,car,gray,0.66,4 I,49.5,up,83.8,1

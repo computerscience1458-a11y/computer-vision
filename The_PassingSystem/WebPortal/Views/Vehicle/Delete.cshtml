@@ -1,0 +1,47 @@
+@model Vehicle
+@{
+    ViewData["Title"] = "حذف مركبة";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-danger">حذف المركبة</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> تأكيد الحذف</h5>
+            </div>
+            <div class="card-body">
+                <p>هل أنت متأكد من حذف هذه المركبة؟</p>
+                <dl class="row">
+                    <dt class="col-sm-4">رقم المركبة:</dt>
+                    <dd class="col-sm-8">@Model.VehicleId</dd>
+
+                    <dt class="col-sm-4">اسم المركبة:</dt>
+                    <dd class="col-sm-8">@Model.VehicleName</dd>
+
+                    <dt class="col-sm-4">نوع المركبة:</dt>
+                    <dd class="col-sm-8">@Model.VehicleType</dd>
+
+                    <dt class="col-sm-4">المالك:</dt>
+                    <dd class="col-sm-8">@Model.VehicleOwner?.VehicleOwnerName</dd>
+                </dl>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="VehicleId" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> تأكيد الحذف
+                    </button>
+                    <a href="/Vehicle" class="btn btn-secondary">
+                        <i class="bi bi-arrow-right"></i> إلغاء
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

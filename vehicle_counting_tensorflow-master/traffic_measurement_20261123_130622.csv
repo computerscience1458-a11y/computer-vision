@@ -1,0 +1,5 @@
+frame,time_s,track_id,vehicle_type,color,confidence,plate_text,plate_conf,direction,speed_kmh,is_violation
+4,0.13,5,unknown,gray,0.55,,0.0,up,83.6,1
+18,0.60,10,unknown,black,0.36,,0.0,down,58.3,0
+79,2.64,16,unknown,gray,0.46,5 5 06 T 8 85 1 ARE OR ANT VAS 39 0-7 0 9 يبب ينف 5 57 هه - 1 - - AL 7 SG LIN AG A WE 1 1 م الم 5 A 007,55.0,up,76.7,1
+79,2.64,23,unknown,gray,0.66,0 A 9 3-7 ON BAL A WT 1 ل 4 A A A OUN 1 د AD AE AK W,41.2,up,83.8,1

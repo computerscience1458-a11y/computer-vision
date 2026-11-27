@@ -1,0 +1,66 @@
+@model List<ComplaintType>
+@{
+    ViewData["Title"] = "أنواع الشكاوى";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">أنواع الشكاوى</h2>
+        <a href="/Complaint" class="btn btn-secondary">
+            <i class="bi bi-arrow-right"></i> العودة للشكاوى
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">قائمة الأنواع</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>اسم النوع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var type in Model)
+                            {
+                                <tr>
+                                    <td>@type.ComplaintTypeId</td>
+                                    <td>@type.ComplaintTypeName</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        @if (User.IsInRole("admin"))
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">إضافة نوع جديد</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateType" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">اسم النوع</label>
+                            <input name="ComplaintTypeName" class="form-control" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-plus-circle"></i> إضافة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</div>

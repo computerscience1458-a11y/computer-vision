@@ -1,0 +1,31 @@
+<header class="topbar">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <a href="/" class="topbar-brand">
+            <span class="badge-icon">🚦</span>
+            <span>نظام المرور الإلكتروني</span>
+        </a>
+
+        <div class="topbar-user">
+            <% if (user) { %>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light dropdown-toggle d-flex align-items-center gap-2"
+                            type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="avatar"><%= (user.username || '?').charAt(0).toUpperCase() %></span>
+                        <span><%= user.username %></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-start">
+                        <li><span class="dropdown-item-text small text-muted">الأدوار: <%= (user.roles || []).join('، ') %></span></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form action="/logout" method="post">
+                                <button type="submit" class="dropdown-item text-danger">تسجيل الخروج</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            <% } else { %>
+                <a href="/login" class="btn btn-sm btn-light">تسجيل الدخول</a>
+            <% } %>
+        </div>
+    </div>
+</header>

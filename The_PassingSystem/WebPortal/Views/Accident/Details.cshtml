@@ -1,0 +1,146 @@
+@model Accident
+@{
+    ViewData["Title"] = "تفاصيل الحادث";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">تفاصيل الحادث</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">معلومات الحادث</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">رقم الحادث:</dt>
+                    <dd class="col-sm-9">@Model.AccidentId</dd>
+
+                    <dt class="col-sm-3">نوع الحادث:</dt>
+                    <dd class="col-sm-9">@Model.AccidentType?.AccidentTypeName</dd>
+
+                    <dt class="col-sm-3">مكان الحادث:</dt>
+                    <dd class="col-sm-9">@Model.AccidentPlace</dd>
+
+                    <dt class="col-sm-3">المحافظة:</dt>
+                    <dd class="col-sm-9">@Model.Province?.ProvinceName</dd>
+
+                    <dt class="col-sm-3">تاريخ الحادث:</dt>
+                    <dd class="col-sm-9">@Model.AccidentDateTime?.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+
+                    @if (!string.IsNullOrEmpty(Model.Notices))
+                    {
+                        <dt class="col-sm-3">ملاحظات:</dt>
+                        <dd class="col-sm-9">@Model.Notices</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+
+        @if (ViewBag.DamagedVehicles != null && ((List<DamagedVehicle>)ViewBag.DamagedVehicles).Any())
+        {
+            <div class="card mt-3">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">المركبات المتضررة</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>رقم المركبة</th>
+                                    <th>حجم الضرر</th>
+                                    <th>ملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var dv in (List<DamagedVehicle>)ViewBag.DamagedVehicles)
+                                {
+                                    <tr>
+                                        <td>@dv.VehicleId</td>
+                                        <td>@dv.DamagedSize</td>
+                                        <td>@dv.Notice</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (User.IsInRole("admin") || User.IsInRole("موظف") || User.IsInRole("شرطي"))
+                    {
+                        <a href="/Accident/CreateDamagedVehicle/@Model.AccidentId" class="btn btn-sm btn-danger">
+                            <i class="bi bi-plus-circle"></i> إضافة مركبة متضررة
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.DamagedPeople != null && ((List<DamagedPeople>)ViewBag.DamagedPeople).Any())
+        {
+            <div class="card mt-3">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">الأشخاص المتضررون</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>الحالة الصحية</th>
+                                    <th>الهاتف</th>
+                                    <th>العنوان</th>
+                                    <th>ملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var dp in (List<DamagedPeople>)ViewBag.DamagedPeople)
+                                {
+                                    <tr>
+                                        <td>@dp.DamagedName</td>
+                                        <td>@dp.HealthyState</td>
+                                        <td>@dp.Phone</td>
+                                        <td>@dp.Address</td>
+                                        <td>@dp.Notice</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (User.IsInRole("admin") || User.IsInRole("موظف") || User.IsInRole("شرطي"))
+                    {
+                        <a href="/Accident/CreateDamagedPerson/@Model.AccidentId" class="btn btn-sm btn-warning">
+                            <i class="bi bi-plus-circle"></i> إضافة شخص متضرر
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">الإجراءات</h5>
+            </div>
+            <div class="card-body">
+                @if (User.IsInRole("admin") || User.IsInRole("موظف"))
+                {
+                    <a href="/Accident/Edit/@Model.AccidentId" class="btn btn-warning w-100 mb-2">
+                        <i class="bi bi-pencil"></i> تعديل
+                    </a>
+                    <a href="/Accident/Delete/@Model.AccidentId" class="btn btn-danger w-100 mb-2">
+                        <i class="bi bi-trash"></i> حذف
+                    </a>
+                }
+                <a href="/Accident" class="btn btn-secondary w-100">
+                    <i class="bi bi-arrow-right"></i> العودة للقائمة
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

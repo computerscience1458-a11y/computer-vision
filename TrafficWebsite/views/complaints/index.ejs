@@ -1,0 +1,77 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <h1>الشكاوى</h1>
+            <form class="search-group" method="get" action="/complaints">
+                <input type="text" name="search" class="form-control" value="<%= search %>"
+                       placeholder="بحث بالاسم أو الرقم">
+                <button class="btn btn-primary" type="submit">بحث</button>
+                <% if (search) { %>
+                    <a href="/complaints" class="btn btn-outline-secondary">مسح</a>
+                <% } %>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span>قائمة الشكاوى (<%= complaints.length %>)</span></div>
+            <div class="card-body p-0">
+                <% if (complaints.length) { %>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>مقدم الشكوى</th>
+                                    <th>النوع</th>
+                                    <th>المركبة</th>
+                                    <th>المحافظة</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                    <th>—</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% complaints.forEach(function (c) { %>
+                                    <tr>
+                                        <td class="mono"><%= c.Complaint_Id %></td>
+                                        <td class="fw-bold"><%= c.ComplainantName || '—' %></td>
+                                        <td><%= c.ComplaintType || '—' %></td>
+                                        <td class="mono"><%= c.Vehicle_Id || '—' %></td>
+                                        <td><%= c.ProvinceName || '—' %></td>
+                                        <td class="mono"><%= c.ComplaintDateTime ? new Date(c.ComplaintDateTime).toLocaleDateString('ar-EG') : '—' %></td>
+                                        <td>
+                                            <% if (c.Complaint_Stop) { %>
+                                                <span class="badge-soft badge-secondary">مغلقة</span>
+                                            <% } else { %>
+                                                <span class="badge-soft badge-success">مفتوحة</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <a href="/complaints/<%= c.Complaint_Id %>" class="btn btn-sm btn-outline-primary">
+                                                التفاصيل
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <span class="icon">📝</span>
+                        <p class="mb-0">
+                            <%= search ? 'لا توجد نتائج مطابقة' : 'لا توجد شكاوى مسجلة' %>
+                        </p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

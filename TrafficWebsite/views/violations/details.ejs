@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <h1>تفاصيل المخالفة</h1>
+            <a href="/violations" class="btn btn-outline-secondary">العودة للقائمة</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <span>مخالفة رقم <span class="mono"><%= violation.VehicleViolation_Id %></span></span>
+                    </div>
+                    <div class="card-body">
+                        <ul class="detail-list">
+                            <li><span class="label">رقم المخالفة</span><span class="value mono"><%= violation.VehicleViolation_Id %></span></li>
+                            <li><span class="label">نوع المخالفة</span><span class="value"><%= violation.Violation || '—' %></span></li>
+                            <li><span class="label">النقاط</span><span class="value mono"><%= violation.ViolationPoints != null ? violation.ViolationPoints : '—' %></span></li>
+                            <li><span class="label">الغرامة الأصلية</span><span class="value mono"><%= violation.ViolationMulct != null ? Number(violation.ViolationMulct).toLocaleString('en-US') : '—' %></span></li>
+                            <li><span class="label">رقم المركبة</span><span class="value mono"><%= violation.Vehicle_Id %></span></li>
+                            <li><span class="label">اسم المركبة</span><span class="value"><%= violation.VehicleName || '—' %></span></li>
+                            <li><span class="label">مكان المخالفة</span><span class="value"><%= violation.ViolationPlace || '—' %></span></li>
+                            <li><span class="label">المحافظة</span><span class="value"><%= violation.ProvinceName || '—' %></span></li>
+                            <li><span class="label">تاريخ المخالفة</span><span class="value mono"><%= violation.ViolationDateTime ? new Date(violation.ViolationDateTime).toLocaleString('ar-EG') : '—' %></span></li>
+                            <li><span class="label">تاريخ الدفع</span><span class="value mono"><%= violation.PaymentDateTime ? new Date(violation.PaymentDateTime).toLocaleString('ar-EG') : 'لم يتم الدفع' %></span></li>
+                            <li><span class="label">المبلغ المتبقي</span><span class="value mono fw-bold"><%= Number(violation.Remaining || 0).toLocaleString('en-US') %></span></li>
+                            <li>
+                                <span class="label">الحالة</span>
+                                <span class="value">
+                                    <% if (violation.Violation_Stop === 0) { %>
+                                        <span class="badge-soft badge-success">نشطة</span>
+                                    <% } else { %>
+                                        <span class="badge-soft badge-secondary">موقوفة</span>
+                                    <% } %>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">إجراءات</div>
+                    <div class="card-body d-flex flex-column gap-2">
+                        <a href="/vehicles/<%= violation.Vehicle_Id %>" class="btn btn-primary">
+                            عرض بيانات المركبة
+                        </a>
+                        <a href="/violations" class="btn btn-outline-secondary">
+                            العودة للقائمة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

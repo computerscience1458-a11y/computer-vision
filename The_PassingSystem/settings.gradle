@@ -1,0 +1,3 @@
+include ':DBDetails'
+include ':app'
+rootProject.name = "The_PassingSystem"

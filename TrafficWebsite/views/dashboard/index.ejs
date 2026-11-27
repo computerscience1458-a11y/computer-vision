@@ -1,0 +1,112 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <div>
+                <h1>لوحة التحكم</h1>
+                <p class="text-muted mb-0 small">مرحباً بك، <%= user ? user.username : '' %></p>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon">🚗</div>
+                    <div class="stat-value"><%= stats.vehicles || 0 %></div>
+                    <div class="stat-label">المركبات النشطة</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card danger">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-value"><%= stats.violations || 0 %></div>
+                    <div class="stat-label">المخالفات</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card warning">
+                    <div class="stat-icon">💥</div>
+                    <div class="stat-value"><%= stats.accidents || 0 %></div>
+                    <div class="stat-label">الحوادث</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card info">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value"><%= stats.complaints || 0 %></div>
+                    <div class="stat-label">الشكاوى</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card success">
+                    <div class="stat-icon">🪪</div>
+                    <div class="stat-value"><%= stats.drivers || 0 %></div>
+                    <div class="stat-label">رخص القيادة</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon">🗺️</div>
+                    <div class="stat-value"><%= stats.provinces || 0 %></div>
+                    <div class="stat-label">المحافظات</div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="stat-card info">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value"><%= Number(stats.fines || 0).toLocaleString('en-US') %></div>
+                    <div class="stat-label">إجمالي المبالغ المستحقة (د.ع)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>آخر المخالفات</span>
+                <a href="/violations" class="btn btn-sm btn-outline-primary">عرض الكل</a>
+            </div>
+            <div class="card-body p-0">
+                <% if (recent && recent.length) { %>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>نوع المخالفة</th>
+                                    <th>المكان</th>
+                                    <th>التاريخ</th>
+                                    <th>المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% recent.forEach(function (v) { %>
+                                    <tr>
+                                        <td class="mono"><%= v.VehicleViolation_Id %></td>
+                                        <td><%= v.Violation || '—' %></td>
+                                        <td><%= v.ViolationPlace || '—' %></td>
+                                        <td class="mono"><%= v.ViolationDateTime ? new Date(v.ViolationDateTime).toLocaleDateString('ar-EG') : '—' %></td>
+                                        <td class="mono"><%= Number(v.Remaining || 0).toLocaleString('en-US') %></td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <span class="icon">📋</span>
+                        <p class="mb-0">لا توجد مخالفات مسجلة</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

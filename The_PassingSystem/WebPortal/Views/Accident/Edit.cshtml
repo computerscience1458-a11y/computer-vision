@@ -1,0 +1,64 @@
+@model Accident
+@{
+    ViewData["Title"] = "تعديل حادث";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">تعديل بيانات الحادث</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">معلومات الحادث</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="AccidentId" />
+
+                    <div class="mb-3">
+                        <label asp-for="AccidentPlace" class="form-label">مكان الحادث</label>
+                        <input asp-for="AccidentPlace" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AccidentTypeId" class="form-label">نوع الحادث</label>
+                        <select asp-for="AccidentTypeId" class="form-control" asp-items="ViewBag.AccidentTypes">
+                            <option value="">-- اختر نوع الحادث --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProvinceId" class="form-label">المحافظة</label>
+                        <select asp-for="ProvinceId" class="form-control" asp-items="ViewBag.Provinces">
+                            <option value="">-- اختر المحافظة --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AccidentDateTime" class="form-label">تاريخ ووقت الحادث</label>
+                        <input asp-for="AccidentDateTime" class="form-control" type="datetime-local" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Notices" class="form-label">ملاحظات</label>
+                        <textarea asp-for="Notices" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> حفظ التغييرات
+                        </button>
+                        <a href="/Accident" class="btn btn-secondary">
+                            <i class="bi bi-arrow-right"></i> العودة
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

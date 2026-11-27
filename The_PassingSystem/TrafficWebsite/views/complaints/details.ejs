@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <h1>تفاصيل الشكوى</h1>
+            <a href="/complaints" class="btn btn-outline-secondary">العودة للقائمة</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span>شكوى رقم <span class="mono"><%= complaint.Complaint_Id %></span></span>
+            </div>
+            <div class="card-body">
+                <ul class="detail-list">
+                    <li><span class="label">رقم الشكوى</span><span class="value mono"><%= complaint.Complaint_Id %></span></li>
+                    <li><span class="label">مقدم الشكوى</span><span class="value"><%= complaint.ComplainantName || '—' %></span></li>
+                    <li><span class="label">نوع الشكوى</span><span class="value"><%= complaint.ComplaintType || '—' %></span></li>
+                    <li><span class="label">رقم المركبة</span><span class="value mono"><%= complaint.Vehicle_Id || '—' %></span></li>
+                    <li><span class="label">المحافظة</span><span class="value"><%= complaint.ProvinceName || '—' %></span></li>
+                    <li><span class="label">تاريخ ووقت الشكوى</span><span class="value mono"><%= complaint.ComplaintDateTime ? new Date(complaint.ComplaintDateTime).toLocaleString('ar-EG') : '—' %></span></li>
+                    <li><span class="label">المبلغ المدفوع</span><span class="value mono"><%= complaint.PaymentMoney || '—' %></span></li>
+                    <li>
+                        <span class="label">الحالة</span>
+                        <span class="value">
+                            <% if (complaint.Complaint_Stop) { %>
+                                <span class="badge-soft badge-secondary">مغلقة</span>
+                            <% } else { %>
+                                <span class="badge-soft badge-success">مفتوحة</span>
+                            <% } %>
+                        </span>
+                    </li>
+                    <% if (complaint.Complaint_StopDate) { %>
+                        <li><span class="label">تاريخ الإغلاق</span><span class="value mono"><%= new Date(complaint.Complaint_StopDate).toLocaleDateString('ar-EG') %></span></li>
+                    <% } %>
+                    <li><span class="label">نص الشكوى</span><span class="value" style="max-width:60%"><%= complaint.Complaint || '—' %></span></li>
+                </ul>
+            </div>
+        </div>
+
+        <% if (complaint.Vehicle_Id) { %>
+            <div class="card mt-3">
+                <div class="card-header">إجراءات</div>
+                <div class="card-body">
+                    <a href="/vehicles/<%= complaint.Vehicle_Id %>" class="btn btn-primary">
+                        عرض بيانات المركبة
+                    </a>
+                </div>
+            </div>
+        <% } %>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

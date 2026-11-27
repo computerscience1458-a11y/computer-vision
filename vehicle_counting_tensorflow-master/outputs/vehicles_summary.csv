@@ -1,0 +1,11 @@
+track_id,vehicle_type,vehicle_type_ar,color,color_ar,speed_kmh,plate_text,plate_conf,direction,is_violation,first_frame,last_frame
+1,Car,سيارة,White,أبيض,117.6,29A33185,1.00,down,1,1,19
+2,Car,سيارة,Black,أسود,5.9,29A33185,1.00,down,0,1,19
+3,Car,سيارة,Blue,أزرق,71.5,W441,0.62,down,1,1,19
+4,Motorcycle,دراجة نارية,Gray,رمادي,,,0.00,up,0,1,9
+5,Car,سيارة,Gray,رمادي,25.0,,0.00,up,0,1,19
+6,Motorcycle,دراجة نارية,Gray,رمادي,76.4,,0.00,down,1,1,8
+8,Motorcycle,دراجة نارية,Black,أسود,192.9,,0.00,down,1,1,17
+9,Motorcycle,دراجة نارية,Red,أحمر,126.6,,0.00,up,1,1,19
+12,Motorcycle,دراجة نارية,Black,أسود,,,0.00,down,0,5,19
+13,Motorcycle,دراجة نارية,Black,أسود,,,0.00,down,0,10,18

@@ -1,0 +1,175 @@
+@{
+    ViewData["Title"] = "لوحة التحكم";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">لوحة التحكم</h2>
+        <p class="text-muted">مرحباً بك في نظام المرور الإلكتروني</p>
+    </div>
+</div>
+
+@if (User.IsInRole("admin") || User.IsInRole("موظف"))
+{
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-car-front"></i> المركبات</h5>
+                    <h2 class="mb-0">@ViewBag.VehicleCount</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-exclamation-triangle"></i> المخالفات</h5>
+                    <h2 class="mb-0">@ViewBag.ViolationCount</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-shield-exclamation"></i> الحوادث</h5>
+                    <h2 class="mb-0">@ViewBag.AccidentCount</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-chat-dots"></i> الشكاوى</h5>
+                    <h2 class="mb-0">@ViewBag.ComplaintCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-lightning"></i> إجراءات سريعة</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <a href="/Violation/Create" class="btn btn-danger w-100">
+                                <i class="bi bi-plus-circle"></i> تسجيل مخالفة
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/Accident/Create" class="btn btn-warning w-100">
+                                <i class="bi bi-plus-circle"></i> تسجيل حادث
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/Complaint/Create" class="btn btn-info w-100">
+                                <i class="bi bi-plus-circle"></i> إضافة شكوى
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/Vehicle/Create" class="btn btn-primary w-100">
+                                <i class="bi bi-plus-circle"></i> إضافة مركبة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("admin"))
+    {
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="bi bi-gear"></i> إدارة النظام</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <a href="/Users" class="btn btn-outline-dark w-100">
+                                    <i class="bi bi-people"></i> إدارة المستخدمين
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <a href="/Dashboard/Logs" class="btn btn-outline-dark w-100">
+                                    <i class="bi bi-clock-history"></i> سجل العمليات
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-car-front"></i> مركباتي</h5>
+                    <h2 class="mb-0">@ViewBag.VehicleCount</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-exclamation-triangle"></i> مخالفاتي</h5>
+                    <h2 class="mb-0">@ViewBag.ViolationCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> معلومات حسابك</h5>
+                </div>
+                <div class="card-body">
+                    <p>مرحباً بك في نظام المرور الإلكتروني. يمكنك من هنا عرض بيانات مركباتك ومخالفاتك.</p>
+                    <a href="/Vehicle" class="btn btn-primary">عرض مركباتي</a>
+                    <a href="/Violation" class="btn btn-danger">عرض مخالفاتي</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-list-check"></i> آخر المخالفات</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>رقم المخالفة</th>
+                                <th>نوع المخالفة</th>
+                                <th>رقم المركبة</th>
+                                <th>المكان</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @* This would be populated from the controller *@
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

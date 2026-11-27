@@ -1,0 +1,103 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <h1>تفاصيل الحادث</h1>
+            <a href="/accidents" class="btn btn-outline-secondary">العودة للقائمة</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span>حادث رقم <span class="mono"><%= accident.Accident_Id %></span></span>
+            </div>
+            <div class="card-body">
+                <ul class="detail-list">
+                    <li><span class="label">رقم الحادث</span><span class="value mono"><%= accident.Accident_Id %></span></li>
+                    <li><span class="label">نوع الحادث</span><span class="value"><%= accident.AccidentType || '—' %></span></li>
+                    <li><span class="label">مكان الحادث</span><span class="value"><%= accident.AccidentPlace || '—' %></span></li>
+                    <li><span class="label">المحافظة</span><span class="value"><%= accident.ProvinceName || '—' %></span></li>
+                    <li><span class="label">تاريخ الحادث</span><span class="value mono"><%= accident.AccidentDateTime ? new Date(accident.AccidentDateTime).toLocaleString('ar-EG') : '—' %></span></li>
+                    <li><span class="label">ملاحظات</span><span class="value"><%= accident.Notices || '—' %></span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">المركبات المتضررة</div>
+                    <div class="card-body p-0">
+                        <% if (damagedVehicles && damagedVehicles.length) { %>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>المركبة</th>
+                                            <th>حجم الضرر</th>
+                                            <th>ملاحظات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% damagedVehicles.forEach(function (d) { %>
+                                            <tr>
+                                                <td><%= d.VehicleName || d.Vehicle_Id %></td>
+                                                <td><%= d.DamagedSize || '—' %></td>
+                                                <td><%= d.Notice || '—' %></td>
+                                            </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } else { %>
+                            <div class="empty-state">
+                                <span class="icon">🚗</span>
+                                <p class="mb-0 small">لا توجد مركبات متضررة</p>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">الأشخاص المتضررون</div>
+                    <div class="card-body p-0">
+                        <% if (damagedPeople && damagedPeople.length) { %>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الاسم</th>
+                                            <th>الحالة الصحية</th>
+                                            <th>الهاتف</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% damagedPeople.forEach(function (d) { %>
+                                            <tr>
+                                                <td><%= d.DamagedName || '—' %></td>
+                                                <td><%= d.HealthyState || '—' %></td>
+                                                <td class="mono"><%= d.Phone || '—' %></td>
+                                            </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } else { %>
+                            <div class="empty-state">
+                                <span class="icon">👥</span>
+                                <p class="mb-0 small">لا يوجد أشخاص متضررون</p>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

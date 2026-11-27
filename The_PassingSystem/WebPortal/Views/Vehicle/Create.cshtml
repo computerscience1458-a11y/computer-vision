@@ -1,0 +1,82 @@
+@model Vehicle
+@{
+    ViewData["Title"] = "إضافة مركبة";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">إضافة مركبة جديدة</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">معلومات المركبة</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label asp-for="VehicleName" class="form-label">اسم المركبة</label>
+                        <input asp-for="VehicleName" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VehicleType" class="form-label">نوع المركبة</label>
+                        <input asp-for="VehicleType" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VehicleManufactureType" class="form-label">نوع التصنيع</label>
+                        <input asp-for="VehicleManufactureType" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VehicleColor" class="form-label">اللون</label>
+                        <input asp-for="VehicleColor" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VehicleOwnerId" class="form-label">المالك</label>
+                        <select asp-for="VehicleOwnerId" class="form-control" asp-items="ViewBag.Owners">
+                            <option value="">-- اختر المالك --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LicenseId" class="form-label">رقم الرخصة</label>
+                        <select asp-for="LicenseId" class="form-control" asp-items="ViewBag.Licenses">
+                            <option value="">-- اختر الرخصة --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PassableLicenseReleasingDate" class="form-label">تاريخ إصدار الرخصة</label>
+                        <input asp-for="PassableLicenseReleasingDate" class="form-control" type="date" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PassableLicenseRefrshDate" class="form-label">تاريخ انتهاء الرخصة</label>
+                        <input asp-for="PassableLicenseRefrshDate" class="form-control" type="date" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">صورة المركبة</label>
+                        <input name="VehicleImage" type="file" class="form-control" accept="image/*" />
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> حفظ
+                        </button>
+                        <a href="/Vehicle" class="btn btn-secondary">
+                            <i class="bi bi-arrow-right"></i> العودة
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "الرئيسية";
+    Layout = "_Layout";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-primary text-white p-5 rounded-3 mb-4">
+            <h1 class="display-4 fw-bold">نظام المرور الإلكتروني</h1>
+            <p class="lead">نظام متكامل لإدارة المخالفات والحوادث والشكاوى</p>
+            <hr class="my-4">
+            <p>يمكنك من خلال هذا النظام الوصول إلى جميع خدمات المرور الإلكترونية بسهولة وأمان.</p>
+            @if (!SignInManager.IsSignedIn(User))
+            {
+                <a class="btn btn-light btn-lg" href="/Account/Login" role="button">
+                    <i class="bi bi-box-arrow-in-right"></i> تسجيل الدخول
+                </a>
+            }
+            else
+            {
+                <a class="btn btn-light btn-lg" href="/Dashboard" role="button">
+                    <i class="bi bi-speedometer2"></i> لوحة التحكم
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-car-front" style="font-size: 3rem; color: #1F66AB;"></i>
+                </div>
+                <h5 class="card-title">إدارة المركبات</h5>
+                <p class="card-text">عرض وإدارة بيانات المركبات المسجلة في النظام</p>
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a href="/Vehicle" class="btn btn-primary">عرض المركبات</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-exclamation-triangle" style="font-size: 3rem; color: #dc3545;"></i>
+                </div>
+                <h5 class="card-title">المخالفات</h5>
+                <p class="card-text">عرض وتسجيل المخالفات المرورية</p>
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a href="/Violation" class="btn btn-danger">عرض المخالفات</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-shield-exclamation" style="font-size: 3rem; color: #ffc107;"></i>
+                </div>
+                <h5 class="card-title">الحوادث</h5>
+                <p class="card-text">تسجيل وعرض بيانات الحوادث المرورية</p>
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a href="/Accident" class="btn btn-warning">عرض الحوادث</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> حول النظام</h5>
+            </div>
+            <div class="card-body">
+                <p>نظام المرور الإلكتروني هو منصة متكاملة تهدف إلى أتمتة خدمات إدارة المرور وتوفير الوقت والجهد على المواطنين والموظفين.</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>المميزات:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success"></i> تسجيل المخالفات إلكترونياً</li>
+                            <li><i class="bi bi-check-circle text-success"></i> إدارة بيانات المركبات</li>
+                            <li><i class="bi bi-check-circle text-success"></i> عرض الإحصائيات والتقارير</li>
+                            <li><i class="bi bi-check-circle text-success"></i> نظام صلاحيات متعدد المستويات</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>الأنظمة المرتبطة:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-link text-primary"></i> النظام المركزي (C#)</li>
+                            <li><i class="bi bi-phone text-primary"></i> تطبيق Android</li>
+                            <li><i class="bi bi-globe text-primary"></i> الموقع الإلكتروني (هذا الموقع)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

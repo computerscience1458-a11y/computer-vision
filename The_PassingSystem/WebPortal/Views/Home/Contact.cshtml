@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "اتصل بنا";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">اتصل بنا</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">معلومات الاتصال</h5>
+            </div>
+            <div class="card-body">
+                <p><i class="bi bi-geo-alt-fill text-primary"></i> <strong>العنوان:</strong> صنعاء، اليمن</p>
+                <p><i class="bi bi-telephone-fill text-primary"></i> <strong>الهاتف:</strong> 01234567</p>
+                <p><i class="bi bi-envelope-fill text-primary"></i> <strong>البريد الإلكتروني:</strong> info@traffic.gov.ye</p>
+                <p><i class="bi bi-clock-fill text-primary"></i> <strong>ساعات العمل:</strong> الأحد - الخميس، 8:00 صباحاً - 3:00 عصراً</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">إرسال رسالة</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">الاسم</label>
+                        <input type="text" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الموضوع</label>
+                        <input type="text" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الرسالة</label>
+                        <textarea class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send"></i> إرسال
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

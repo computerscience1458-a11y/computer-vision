@@ -1,0 +1,3 @@
+frame,time_s,track_id,vehicle_type,color,confidence,plate_text,plate_conf,direction,speed_kmh,is_violation
+627,20.92,173,bicycle,black,0.43,,0.0,down,140.0,1
+640,21.35,43,car,gray,0.36,,0.0,down,234.7,1

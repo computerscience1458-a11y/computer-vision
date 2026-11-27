@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".ActViolation2">
+
+    <LinearLayout
+        android:id="@+id/llMain"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/textView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1F66AB"
+                android:text="رقم المركبة :"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:padding="8dp"/>
+
+            <AutoCompleteTextView
+                android:id="@+id/AtxtVnum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:hint="رقم المركبة"
+                android:completionThreshold="1"/>
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1F66AB"
+                android:text="نوع المخالفة :"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:padding="8dp"/>
+
+            <AutoCompleteTextView
+                android:id="@+id/AtxtVtype"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:hint="نوع المخالفة"
+                android:completionThreshold="1"/>
+
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1F66AB"
+                android:text="تاريخ ووقت المخالفة:"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:padding="8dp"/>
+
+            <EditText
+                android:id="@+id/editTextDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:hint="ادخل تاريخ المخالفة"
+                android:inputType="date"/>
+
+            <TextView
+                android:id="@+id/textView4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1F66AB"
+                android:text="مكان المخالفة :"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:padding="8dp"/>
+
+            <EditText
+                android:id="@+id/etVPlace"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:hint="مكان المخالفة"
+                android:inputType="textPersonName"/>
+
+            <TextView
+                android:id="@+id/textView5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1F66AB"
+                android:text="المحافظة :"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:padding="8dp"/>
+
+            <AutoCompleteTextView
+                android:id="@+id/AtxtPNum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="المحافظة"
+                android:completionThreshold="1"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnCancel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="الغاء"
+                android:textSize="20sp"
+                android:backgroundTint="#1F66AB"/>
+
+            <Button
+                android:id="@+id/btnOk"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="موافق"
+                android:textSize="20sp"
+                android:backgroundTint="#1F66AB"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

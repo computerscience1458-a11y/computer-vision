@@ -1,0 +1,115 @@
+@model List<Vehicle>
+@{
+    ViewData["Title"] = "المركبات";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">قائمة المركبات</h2>
+        @if (User.IsInRole("admin") || User.IsInRole("موظف"))
+        {
+            <a href="/Vehicle/Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> إضافة مركبة جديدة
+            </a>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>رقم المركبة</th>
+                        <th>اسم المركبة</th>
+                        <th>النوع</th>
+                        <th>المالك</th>
+                        <th>اللون</th>
+                        <th>نوع الرخصة</th>
+                        <th>تاريخ الإصدار</th>
+                        <th>تاريخ الانتهاء</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var vehicle in Model)
+                    {
+                        <tr>
+                            <td>@vehicle.VehicleId</td>
+                            <td>@vehicle.VehicleName</td>
+                            <td>@vehicle.VehicleType</td>
+                            <td>@vehicle.VehicleOwner?.VehicleOwnerName</td>
+                            <td>@vehicle.VehicleColor</td>
+                            <td>@vehicle.DriverLicense?.DriverLicense?.DriverLicenseType</td>
+                            <td>@vehicle.PassableLicenseReleasingDate?.ToString("yyyy-MM-dd")</td>
+                            <td>@vehicle.PassableLicenseRefrshDate?.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                @if (vehicle.VehicleStop == 0)
+                                {
+                                    <span class="badge bg-success">نشطة</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">متوقفة</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="/Vehicle/Details/@vehicle.VehicleId" class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                @if (User.IsInRole("admin") || User.IsInRole("موظف"))
+                                {
+                                    <a href="/Vehicle/Edit/@vehicle.VehicleId" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="/Vehicle/Delete/@vehicle.VehicleId" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="text-center py-4">
+                <p class="text-muted">لا توجد مركبات مسجلة</p>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">ملخص المركبات</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3 class="text-primary">@Model.Count</h3>
+                        <p class="text-muted">إجمالي المركبات</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-success">@Model.Count(v => v.VehicleStop == 0)</h3>
+                        <p class="text-muted">مركبات نشطة</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-warning">@Model.Count(v => v.VehicleStop == 1)</h3>
+                        <p class="text-muted">مركبات متوقفة</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-info">@Model.Select(v => v.VehicleType).Distinct().Count()</h3>
+                        <p class="text-muted">أنواع مختلفة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

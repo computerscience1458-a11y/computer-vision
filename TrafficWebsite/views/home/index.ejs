@@ -1,0 +1,85 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="container py-4">
+    <div class="hero">
+        <h1>نظام المرور الإلكتروني</h1>
+        <p>
+            منصة موحّدة للخدمات المرورية تتيح الاستعلام عن بيانات المركبات والملاك والرخص،
+            والاطلاع على المخالفات والحوادث والشكاوى، مع لوحة تحكم تفاعلية للموظفين ورجال المرور.
+        </p>
+        <div class="d-flex gap-2 mt-3 flex-wrap">
+            <% if (!user) { %>
+                <a href="/login" class="btn btn-light btn-lg">تسجيل الدخول</a>
+            <% } else { %>
+                <a href="/dashboard" class="btn btn-light btn-lg">لوحة التحكم</a>
+            <% } %>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="stat-icon">🚗</div>
+                <div class="stat-value"><%= stats.vehicles || 0 %></div>
+                <div class="stat-label">مركبة مسجلة</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card danger">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-value"><%= stats.violations || 0 %></div>
+                <div class="stat-label">مخالفة مرورية</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card warning">
+                <div class="stat-icon">💥</div>
+                <div class="stat-value"><%= stats.accidents || 0 %></div>
+                <div class="stat-label">حادث مسجل</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="stat-card info">
+                <div class="stat-icon">📝</div>
+                <div class="stat-value"><%= stats.complaints || 0 %></div>
+                <div class="stat-label">شكوى</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="stat-icon">🚗</div>
+                    <h5 class="fw-bold">بيانات المركبات</h5>
+                    <p class="text-muted small">الاستعلام عن بيانات المركبات المسجلة وأصحابها.</p>
+                    <a href="/vehicles" class="btn btn-sm btn-primary">عرض البيانات</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="stat-icon" style="background:#fdecea;color:var(--danger)">⚠️</div>
+                    <h5 class="fw-bold">المخالفات المرورية</h5>
+                    <p class="text-muted small">الاطلاع على المخالفات المسجلة وتفاصيلها.</p>
+                    <a href="/violations" class="btn btn-sm btn-danger">عرض المخالفات</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="stat-icon" style="background:#eafaf1;color:var(--success)">🪪</div>
+                    <h5 class="fw-bold">رخص القيادة</h5>
+                    <p class="text-muted small">بيانات الرخص والصلاحيات.</p>
+                    <a href="/drivers" class="btn btn-sm btn-success">عرض الرخص</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

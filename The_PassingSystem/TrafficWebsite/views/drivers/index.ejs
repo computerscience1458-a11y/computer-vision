@@ -1,0 +1,67 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <h1>رخص القيادة</h1>
+            <form class="search-group" method="get" action="/drivers">
+                <input type="text" name="search" class="form-control" value="<%= search %>"
+                       placeholder="بحث بالاسم أو الرقم">
+                <button class="btn btn-primary" type="submit">بحث</button>
+                <% if (search) { %>
+                    <a href="/drivers" class="btn btn-outline-secondary">مسح</a>
+                <% } %>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span>قائمة الرخص (<%= drivers.length %>)</span></div>
+            <div class="card-body p-0">
+                <% if (drivers.length) { %>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>اسم صاحب الرخصة</th>
+                                    <th>النوع</th>
+                                    <th>الجنس</th>
+                                    <th>المحافظة</th>
+                                    <th>الهاتف</th>
+                                    <th>تاريخ الإصدار</th>
+                                    <th>تاريخ الانتهاء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% drivers.forEach(function (d) { %>
+                                    <tr>
+                                        <td class="mono"><%= d.DriverLicense_Id %></td>
+                                        <td class="fw-bold"><%= d.LicenseOwnerName || '—' %></td>
+                                        <td><%= d.DriverLicenseType || '—' %></td>
+                                        <td><%= d.Gender || '—' %></td>
+                                        <td><%= d.ProvinceName || '—' %></td>
+                                        <td class="mono"><%= d.Phone || '—' %></td>
+                                        <td class="mono"><%= d.LicenseReleasingDate ? new Date(d.LicenseReleasingDate).toLocaleDateString('ar-EG') : '—' %></td>
+                                        <td class="mono"><%= d.LicenseRefreshDate ? new Date(d.LicenseRefreshDate).toLocaleDateString('ar-EG') : '—' %></td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <span class="icon">🪪</span>
+                        <p class="mb-0">
+                            <%= search ? 'لا توجد نتائج مطابقة' : (canView ? 'لا توجد رخص مسجلة' : 'ليس لديك صلاحية لعرض الرخص') %>
+                        </p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

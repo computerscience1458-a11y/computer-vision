@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginBottom="20sp"
+    android:orientation="horizontal">
+
+        <ScrollView
+            android:id="@+id/scrollView4"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20sp"
+                    android:layout_marginLeft="20sp"
+                    android:layout_marginEnd="20sp"
+                    android:layout_marginRight="20sp"
+                    android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/textView21"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="الصورة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblImage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp"
+                            android:visibility="invisible" />
+
+                        <TextView
+                            android:id="@+id/textView22"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="النوع"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView23"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="الصناعة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblManufactureType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView24"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="الاسم"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView25"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="نوع اللوحة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblPaintingType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView26"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="اللون"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblColor"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView48"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="ايقاف المركبة؟"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblVehicleStop"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView27"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="نوع رخصة السير"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblPassableLicenseType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView50"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="تاريخ اصدار الرخصة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblReleasePassableLicense"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView51"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="تاريخ تجديد الرخصة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblRefreshPassableLicense"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView28"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="نوع صلاحية الرخصة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblLicenseValidityType2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView29"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="اسم مالك المركبة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblOwnerName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView30"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="رقم رخصة القيادة"
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblDriverLicense_Id"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/textView31"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=" محافظة  المالك "
+                            android:textColor="#1F66AB"
+                            android:textSize="25sp" />
+
+                        <TextView
+                            android:id="@+id/lblProvince_Id"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TextView"
+                            android:textSize="25sp" />
+
+                </LinearLayout>
+        </ScrollView>
+</LinearLayout>

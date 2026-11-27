@@ -1,0 +1,72 @@
+@model Complaint
+@{
+    ViewData["Title"] = "تفاصيل الشكوى";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">تفاصيل الشكوى</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">معلومات الشكوى</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">رقم الشكوى:</dt>
+                    <dd class="col-sm-9">@Model.ComplaintId</dd>
+
+                    <dt class="col-sm-3">نوع الشكوى:</dt>
+                    <dd class="col-sm-9">@Model.ComplaintType?.ComplaintTypeName</dd>
+
+                    <dt class="col-sm-3">مقدم الشكوى:</dt>
+                    <dd class="col-sm-9">@Model.ComplainantName</dd>
+
+                    <dt class="col-sm-3">الشكوى ضد:</dt>
+                    <dd class="col-sm-9">@Model.ComplaintAboutSomeone</dd>
+
+                    <dt class="col-sm-3">رقم المركبة:</dt>
+                    <dd class="col-sm-9">@Model.VehicleId</dd>
+
+                    <dt class="col-sm-3">المحافظة:</dt>
+                    <dd class="col-sm-9">@Model.Province?.ProvinceName</dd>
+
+                    <dt class="col-sm-3">الهاتف:</dt>
+                    <dd class="col-sm-9">@Model.Phone</dd>
+
+                    <dt class="col-sm-3">العنوان:</dt>
+                    <dd class="col-sm-9">@Model.Address</dd>
+
+                    <dt class="col-sm-3">ملاحظات:</dt>
+                    <dd class="col-sm-9">@Model.Notice</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">الإجراءات</h5>
+            </div>
+            <div class="card-body">
+                @if (User.IsInRole("admin") || User.IsInRole("موظف"))
+                {
+                    <a href="/Complaint/Edit/@Model.ComplaintId" class="btn btn-warning w-100 mb-2">
+                        <i class="bi bi-pencil"></i> تعديل
+                    </a>
+                    <a href="/Complaint/Delete/@Model.ComplaintId" class="btn btn-danger w-100 mb-2">
+                        <i class="bi bi-trash"></i> حذف
+                    </a>
+                }
+                <a href="/Complaint" class="btn btn-secondary w-100">
+                    <i class="bi bi-arrow-right"></i> العودة للقائمة
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

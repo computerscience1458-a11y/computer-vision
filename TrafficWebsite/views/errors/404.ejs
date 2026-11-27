@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | نظام المرور الإلكتروني</title>
+    <link rel="stylesheet" href="/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body>
+<div class="login-page">
+    <div class="login-card" style="max-width: 480px">
+        <div class="login-head">
+            <div class="logo">⚠️</div>
+            <h2><%= title %></h2>
+        </div>
+        <div class="login-body text-center">
+            <p class="text-muted mb-3"><%= (typeof message !== 'undefined' && message) ? message : 'الصفحة غير موجودة' %></p>
+            <a href="/dashboard" class="btn btn-primary">لوحة التحكم</a>
+            <a href="/" class="btn btn-outline-secondary">الصفحة الرئيسية</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

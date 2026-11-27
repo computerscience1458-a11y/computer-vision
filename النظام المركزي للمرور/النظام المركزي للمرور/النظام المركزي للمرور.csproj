@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4AA0C7DC-20DF-40D6-9780-3F00E8EEAAEB}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>النظام_المركزي_للمرور</RootNamespace>
+    <AssemblyName>النظام المركزي للمرور</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DbHelper.cs" />
+    <Compile Include="UITheme.cs" />
+    <Compile Include=".Designer.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAddComplaint.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAddComplaint.Designer.cs">
+      <DependentUpon>FrmAddComplaint.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAddLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAddLicense.Designer.cs">
+      <DependentUpon>FrmAddLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAddVehicleData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAddVehicleData.Designer.cs">
+      <DependentUpon>FrmAddVehicleData.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAddViolation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAddViolation.Designer.cs">
+      <DependentUpon>FrmAddViolation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmComplaint.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmComplaint.Designer.cs">
+      <DependentUpon>FrmComplaint.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDeleteComplaint.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDeleteComplaint.Designer.cs">
+      <DependentUpon>FrmDeleteComplaint.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDeletViolation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDeletViolation.Designer.cs">
+      <DependentUpon>FrmDeletViolation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLog.Designer.cs">
+      <DependentUpon>FrmLog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLogAccident.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLogAccident.Designer.cs">
+      <DependentUpon>FrmLogAccident.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLogComplaints.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLogComplaints.Designer.cs">
+      <DependentUpon>FrmLogComplaints.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLogIn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLogIn.Designer.cs">
+      <DependentUpon>FrmLogIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmRefresh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmRefresh.Designer.cs">
+      <DependentUpon>FrmRefresh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmRetrievalData.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmRetrievalData.Designer.cs">
+      <DependentUpon>FrmRetrievalData.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmRetrivelAccident.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmRetrivelAccident.Designer.cs">
+      <DependentUpon>FrmRetrivelAccident.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSecure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSecure.Designer.cs">
+      <DependentUpon>FrmSecure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSetting.Designer.cs">
+      <DependentUpon>FrmSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmServices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmServices.Designer.cs">
+      <DependentUpon>frmServices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmViewViolation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmViewViolation.Designer.cs">
+      <DependentUpon>FrmViewViolation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmViolation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmViolation.Designer.cs">
+      <DependentUpon>FrmViolation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmViolationAndPoints.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmViolationAndPoints.Designer.cs">
+      <DependentUpon>FrmViolationAndPoints.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="FrmUsersProcesses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmUsersProcesses.Designer.cs">
+      <DependentUpon>FrmUsersProcesses.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAddComplaint.resx">
+      <DependentUpon>FrmAddComplaint.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAddLicense.resx">
+      <DependentUpon>FrmAddLicense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAddVehicleData.resx">
+      <DependentUpon>FrmAddVehicleData.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAddViolation.resx">
+      <DependentUpon>FrmAddViolation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmComplaint.resx">
+      <DependentUpon>FrmComplaint.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDeleteComplaint.resx">
+      <DependentUpon>FrmDeleteComplaint.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDeletViolation.resx">
+      <DependentUpon>FrmDeletViolation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLog.resx">
+      <DependentUpon>FrmLog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLogAccident.resx">
+      <DependentUpon>FrmLogAccident.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLogComplaints.resx">
+      <DependentUpon>FrmLogComplaints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLogIn.resx">
+      <DependentUpon>FrmLogIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRefresh.resx">
+      <DependentUpon>FrmRefresh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRetrievalData.resx">
+      <DependentUpon>FrmRetrievalData.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRetrivelAccident.resx">
+      <DependentUpon>FrmRetrivelAccident.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSecure.resx">
+      <DependentUpon>FrmSecure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmSetting.resx">
+      <DependentUpon>FrmSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmServices.resx">
+      <DependentUpon>frmServices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmUsersProcesses.resx">
+      <DependentUpon>FrmUsersProcesses.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmViewViolation.resx">
+      <DependentUpon>FrmViewViolation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmViolation.resx">
+      <DependentUpon>FrmViolation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmViolationAndPoints.resx">
+      <DependentUpon>FrmViolationAndPoints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="app.config" />
+    <None Include="ClassDiagram1.cd" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

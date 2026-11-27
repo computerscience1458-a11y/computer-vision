@@ -1,0 +1,81 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar') %>
+
+<div class="layout">
+    <%- include('../partials/sidebar') %>
+
+    <main class="content">
+        <div class="toolbar">
+            <h1>المخالفات المرورية</h1>
+            <form class="search-group" method="get" action="/violations">
+                <input type="text" name="search" class="form-control" value="<%= search %>"
+                       placeholder="بحث">
+                <select name="status" class="form-select" style="max-width: 150px">
+                    <option value="all" <%= status === 'all' ? 'selected' : '' %>>الكل</option>
+                    <option value="active" <%= status === 'active' ? 'selected' : '' %>>نشطة</option>
+                    <option value="stopped" <%= status === 'stopped' ? 'selected' : '' %>>موقوفة</option>
+                </select>
+                <button class="btn btn-primary" type="submit">بحث</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span>قائمة المخالفات (<%= violations.length %>)</span></div>
+            <div class="card-body p-0">
+                <% if (violations.length) { %>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الرقم</th>
+                                    <th>النوع</th>
+                                    <th>المركبة</th>
+                                    <th>المكان</th>
+                                    <th>المحافظة</th>
+                                    <th>التاريخ</th>
+                                    <th>المبلغ</th>
+                                    <th>الحالة</th>
+                                    <th>—</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% violations.forEach(function (v) { %>
+                                    <tr>
+                                        <td class="mono"><%= v.VehicleViolation_Id %></td>
+                                        <td class="fw-bold"><%= v.Violation || '—' %></td>
+                                        <td><span class="mono"><%= v.Vehicle_Id %></span> <%= v.VehicleName ? '— ' + v.VehicleName : '' %></td>
+                                        <td><%= v.ViolationPlace || '—' %></td>
+                                        <td><%= v.ProvinceName || '—' %></td>
+                                        <td class="mono"><%= v.ViolationDateTime ? new Date(v.ViolationDateTime).toLocaleDateString('ar-EG') : '—' %></td>
+                                        <td class="mono"><%= Number(v.Remaining || 0).toLocaleString('en-US') %></td>
+                                        <td>
+                                            <% if (v.Violation_Stop === 0) { %>
+                                                <span class="badge-soft badge-success">نشطة</span>
+                                            <% } else { %>
+                                                <span class="badge-soft badge-secondary">موقوفة</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <a href="/violations/<%= v.VehicleViolation_Id %>" class="btn btn-sm btn-outline-primary">
+                                                التفاصيل
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <span class="icon">📋</span>
+                        <p class="mb-0">
+                            <%= search ? 'لا توجد نتائج مطابقة' : 'لا توجد مخالفات مسجلة' %>
+                        </p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+</div>
+
+<%- include('../partials/footer') %>

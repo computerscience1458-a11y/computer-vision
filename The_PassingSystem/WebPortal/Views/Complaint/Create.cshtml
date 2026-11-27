@@ -1,0 +1,77 @@
+@model Complaint
+@{
+    ViewData["Title"] = "إضافة شكوى";
+    Layout = "_Layout";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-primary">إضافة شكوى جديدة</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">معلومات الشكوى</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label asp-for="ComplainantName" class="form-label">مقدم الشكوى</label>
+                        <input asp-for="ComplainantName" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ComplaintTypeId" class="form-label">نوع الشكوى</label>
+                        <select asp-for="ComplaintTypeId" class="form-control" asp-items="ViewBag.ComplaintTypes">
+                            <option value="">-- اختر نوع الشكوى --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ComplaintAboutSomeone" class="form-label">الشكوى ضد</label>
+                        <input asp-for="ComplaintAboutSomeone" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VehicleId" class="form-label">رقم المركبة</label>
+                        <input asp-for="VehicleId" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProvinceId" class="form-label">المحافظة</label>
+                        <select asp-for="ProvinceId" class="form-control" asp-items="ViewBag.Provinces">
+                            <option value="">-- اختر المحافظة --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Phone" class="form-label">الهاتف</label>
+                        <input asp-for="Phone" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label">العنوان</label>
+                        <input asp-for="Address" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Notice" class="form-label">ملاحظات</label>
+                        <textarea asp-for="Notice" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> حفظ
+                        </button>
+                        <a href="/Complaint" class="btn btn-secondary">
+                            <i class="bi bi-arrow-right"></i> العودة
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

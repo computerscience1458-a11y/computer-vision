@@ -1,0 +1,4 @@
+frame,time_s,track_id,vehicle_type,color,confidence,plate_text,plate_conf,direction,speed_kmh,is_violation
+68,2.27,32,unknown,black,0.36,,0.0,down,,0
+627,20.92,156,unknown,black,0.43,,0.0,down,140.0,1
+640,21.35,45,unknown,gray,0.36,,0.0,down,234.7,1
